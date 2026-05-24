@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>BlueprintWebs | Infinite Digital Luxury — from £28</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --abyss: #02010a;
+      --royal-dark: #0c0820;
+      --blue-crown: #3b82f6;
+      --blue-spark: #60a5fa;
+      --pearl: #f0effa;
+      --glass-edge: 1px solid rgba(59,130,246,0.4);
+      --shadow-infinite: 0 35px 60px -20px rgba(0,0,0,0.9), 0 0 0 1px rgba(59,130,246,0.2);
+      --transition-divine: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    body {
+      background: var(--abyss);
+      color: var(--pearl);
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+      font-size: 1.08rem;
+      line-height: 1.6;
+      letter-spacing: 0.02em;
+      overflow-x: hidden;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .logo, .price-majestic, .btn-luxury, .btn-solid-blue, .nav-gold a, .section-marker, .cheap-badge, .input-group label {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    h1 { 
+      letter-spacing: -0.03em; 
+      font-weight: 800; 
+      text-shadow: 0 2px 10px rgba(59,130,246,0.2);
+    }
+    h2 { 
+      letter-spacing: -0.02em; 
+      font-weight: 700; 
+      margin-bottom: 0.5rem;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.3);
+    }
+    h3 { font-weight: 600; letter-spacing: -0.01em; }
+    p { 
+      font-weight: 400; 
+      line-height: 1.65; 
+      color: #e0dfef;
+      font-family: 'Playfair Display', serif;
+    }
+    .lead-text {
+      font-size: 1.2rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    /* refined blue text */
+    .blue-text { color: var(--blue-crown); font-weight: 700; letter-spacing: 0.01em; }
+    .blue-border-bottom { border-bottom: 1px solid rgba(59,130,246,0.4); display: inline-block; padding-bottom: 4px; }
+
+    /* custom blue cursor */
+    .cursor-royal {
+      position: fixed; width: 48px; height: 48px; border: 2px solid var(--blue-crown); border-radius: 50%;
+      pointer-events: none; z-index: 10000; backdrop-filter: blur(6px); mix-blend-mode: difference;
+      box-shadow: 0 0 15px rgba(59,130,246,0.5);
+    }
+    .cursor-dot {
+      position: fixed; width: 8px; height: 8px; background: var(--blue-spark); border-radius: 50%;
+      pointer-events: none; z-index: 10001;
+    }
+
+    /* three.js background */
+    #canvas-3d {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.35;
+    }
+
+    /* glass navigation */
+    .nav-gold {
+      position: fixed; width: 100%; z-index: 2000; background: rgba(2,1,10,0.75); backdrop-filter: blur(28px);
+      border-bottom: 1px solid rgba(59,130,246,0.5); transition: 0.3s;
+    }
+    .nav-gold a { 
+      color: #eee; 
+      text-decoration: none; 
+      font-weight: 500; 
+      letter-spacing: 0.5px; 
+      font-size: 0.9rem; 
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-gold a:hover { color: var(--blue-spark); }
+    .container { max-width: 1500px; margin: 0 auto; padding: 0 48px; position: relative; z-index: 15; }
+
+    /* buttons */
+    .btn-luxury {
+      background: transparent; border: 1.5px solid var(--blue-crown); padding: 14px 38px; border-radius: 80px;
+      font-weight: 600; color: white; transition: 0.4s; backdrop-filter: blur(8px); font-size: 0.9rem;
+      letter-spacing: 0.03em; cursor: pointer;
+    }
+    .btn-luxury:hover { background: var(--blue-crown); color: var(--abyss); box-shadow: 0 0 30px #3b82f6; }
+    .btn-solid-blue {
+      background: linear-gradient(115deg, #3b82f6, #60a5fa); border: none; padding: 14px 44px; border-radius: 80px;
+      font-weight: 800; color: #0b0820; transition: all 0.3s; box-shadow: 0 10px 25px -5px rgba(59,130,246,0.6);
+      font-size: 0.9rem; letter-spacing: 0.03em; cursor: pointer;
+    }
+    .btn-solid-blue:hover { transform: translateY(-5px); box-shadow: 0 25px 40px -10px rgba(59,130,246,0.9); }
+
+    /* hero */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center; position: relative;
+      background: radial-gradient(circle at 20% 30%, rgba(59,130,246,0.12), transparent 80%);
+    }
+    .hero-gold-badge { font-family: 'Syne', sans-serif; font-size: 0.7rem; letter-spacing: 2px; font-weight: 500; }
+
+    /* powerpoint style deck - starting from £28 */
+    .ppt-deck {
+      background: rgba(0,0,0,0.55); backdrop-filter: blur(18px); border-radius: 2.5rem;
+      border: 1px solid rgba(59,130,246,0.6); padding: 2rem; margin: 90px 0; box-shadow: var(--shadow-infinite);
+    }
+    .ppt-slide-card {
+      background: rgba(20, 14, 48, 0.85); border-radius: 1.8rem; padding: 2rem; border-left: 5px solid var(--blue-crown);
+      transition: all 0.3s;
+    }
+    .ppt-slide-card:hover { transform: translateY(-8px); background: rgba(30, 22, 70, 0.95); }
+    .price-from {
+      font-size: 3rem; font-weight: 800; color: var(--blue-spark); line-height: 1; font-family: 'Syne', sans-serif;
+    }
+    .cheap-badge {
+      background: var(--blue-crown); color: #02010a; padding: 6px 20px; border-radius: 60px; display: inline-block;
+      font-weight: 800; margin-bottom: 20px; font-size: 0.7rem; letter-spacing: 1px;
+    }
+    .ppt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
+
+    /* luxury card */
+    .gold-card {
+      background: rgba(12, 8, 32, 0.7); backdrop-filter: blur(16px); border-radius: 2rem;
+      border: 1px solid rgba(59,130,246,0.35); transition: all 0.4s;
+    }
+    .gold-card:hover { border-color: var(--blue-crown); transform: translateY(-6px); box-shadow: var(--shadow-infinite); }
+
+    /* infinite gallery grid */
+    .grid-infinite {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px; margin-top: 50px;
+    }
+    .template-thumb { height: 200px; display: flex; align-items: center; justify-content: center; font-size: 4rem; background: radial-gradient(circle at 30% 40%, rgba(59,130,246,0.2), transparent); }
+
+    /* process steps */
+    .process-royal {
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 2px; background: linear-gradient(90deg, #3b82f6, #1a1330, #3b82f6);
+      border-radius: 2rem; overflow: hidden;
+    }
+    .step { background: var(--royal-dark); padding: 40px 24px; text-align: center; transition: 0.2s; }
+    .step h3 { font-size: 1.2rem; margin-top: 12px; }
+    .step p { font-size: 0.85rem; letter-spacing: 0.5px; font-family: 'Playfair Display', serif; }
+
+    /* slideshow with 3d flip */
+    .slideshow-crystal {
+      background: rgba(0,0,0,0.5); backdrop-filter: blur(20px); border-radius: 2rem;
+      border: 1px solid rgba(59,130,246,0.5); overflow: hidden;
+    }
+    .slide-track { display: flex; transition: transform 0.8s var(--transition-divine); }
+
+    .section-marker {
+      display: inline-flex; align-items: center; gap: 15px; font-size: 0.7rem; letter-spacing: 5px;
+      text-transform: uppercase; color: var(--blue-crown); font-weight: 600;
+    }
+    .section-marker span { width: 60px; height: 1px; background: var(--blue-crown); }
+
+    .reveal-infinite {
+      opacity: 0; transform: translateY(50px); transition: 1s var(--transition-divine);
+    }
+    .reveal-infinite.visible { opacity: 1; transform: translateY(0); }
+
+    /* service badges and form */
+    .service-badge-group span {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+    .input-group input, .input-group select, .input-group textarea {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      background: rgba(0,0,0,0.6);
+      border: 1px solid rgba(59,130,246,0.3);
+      border-radius: 12px;
+      padding: 12px 16px;
+      color: white;
+      width: 100%;
+      transition: 0.2s;
+    }
+    .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+      border-color: var(--blue-crown);
+      outline: none;
+      box-shadow: 0 0 10px rgba(59,130,246,0.3);
+    }
+    .input-group label {
+      font-size: 0.7rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--blue-spark);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    /* testimonial cards */
+    .testimonials-infinite .gold-card p {
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    /* footer links */
+    footer a {
+      color: #b0b0d0;
+      text-decoration: none;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+      line-height: 1.8;
+    }
+    footer a:hover { color: var(--blue-spark); }
+    footer h5 { font-family: 'Syne', sans-serif; font-weight: 600; margin-bottom: 16px; letter-spacing: 0.5px; }
+
+    @media (max-width: 1000px) {
+      .container { padding: 0 28px; }
+      .process-royal { grid-template-columns: 1fr 1fr; }
+      .ppt-slide-card { margin-bottom: 16px; }
+    }
+    @media (max-width: 700px) {
+      body { font-size: 0.95rem; }
+      h1 { font-size: 2.8rem; }
+      .btn-solid-blue, .btn-luxury { padding: 10px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="canvas-3d"></div>
+<div class="cursor-royal"></div>
+<div class="cursor-dot"></div>
+
+<nav class="nav-gold" id="blueNav">
+  <div class="container" style="display: flex; justify-content: space-between; align-items: center; height: 95px;">
+    <div class="logo" style="font-size: 1.9rem; font-weight: 800;">BLUEPRINT<span style="color: var(--blue-crown);">⚡</span>WEBS</div>
+    <div style="display: flex; gap: 32px;">
+      <a href="#templates">Atelier</a>
+      <a href="#services">Haute Couture</a>
+      <a href="#pricing">Investment</a>
+      <button class="btn-luxury" style="padding: 6px 28px;" onclick="document.getElementById('quoteMajestic').scrollIntoView({behavior:'smooth'})">Concierge</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO with price emphasis -->
+<section class="hero">
+  <div class="container" style="text-align: center;">
+    <div class="hero-gold-badge" style="display: inline-flex; gap: 12px; background: rgba(0,0,0,0.5); backdrop-filter: blur(12px); padding: 8px 28px; border-radius: 80px; margin-bottom: 32px;">
+      <i class="fas fa-crown" style="color: #3b82f6;"></i> <span>ENTRY LEVEL — ONLY £28 GBP</span>
+    </div>
+    <h1 style="font-size: clamp(3.2rem, 9vw, 6.5rem); line-height: 1.08;">Where <span class="blue-text">Vision</span><br>Meets Infinite Craft</h1>
+    <p class="lead-text" style="font-size: 1.3rem; max-width: 680px; margin: 28px auto; color: #dbdaf0;">From the iconic £28 template to bespoke digital empires — every creation is a masterpiece.</p>
+    <div style="display: flex; gap: 24px; justify-content: center; flex-wrap: wrap;">
+      <button class="btn-solid-blue" onclick="document.getElementById('pptMajestic').scrollIntoView({behavior:'smooth'})">START FROM £28 →</button>
+      <button class="btn-luxury" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">REQUEST BESPOKE</button>
+    </div>
+    <div class="stats-majestic" style="display: flex; justify-content: center; gap: 70px; margin-top: 90px;">
+      <div><h3 style="font-size: 2.5rem; color: #3b82f6;" id="statA">0+</h3><p style="font-weight: 500; letter-spacing: 1px;">ELITE CLIENTS</p></div>
+      <div><h3 style="font-size: 2.5rem; color: #3b82f6;" id="statB">0%</h3><p style="font-weight: 500;">SATISFACTION</p></div>
+      <div><h3 style="font-size: 2.5rem; color: #3b82f6;" id="statC">0+</h3><p style="font-weight: 500;">TEMPLATES SOLD</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- POWERPOINT DECK :: CHEAP STARTING FROM £28 UK MONEY -->
+<div class="container" id="pptMajestic">
+  <div class="ppt-deck reveal-infinite">
+    <div class="section-marker"><span></span> POWERPOINT PRESENTATION · EXCLUSIVE OFFERS</div>
+    <div class="ppt-grid">
+      <div class="ppt-slide-card">
+        <div class="cheap-badge"><i class="fas fa-star"></i> BEST VALUE</div>
+        <div class="price-from">£28</div>
+        <h3 style="font-size: 1.8rem; margin: 12px 0;">Essential Blueprint</h3>
+        <p style="font-size: 1rem;">Premium one-page template, fully responsive, lifetime ownership, 6 months updates.</p>
+        <ul style="margin-top: 20px; list-style: none;">
+          <li><i class="fas fa-check-circle" style="color:#3b82f6;"></i> Modern design</li>
+          <li><i class="fas fa-check-circle" style="color:#3b82f6;"></i> SEO ready</li>
+          <li><i class="fas fa-check-circle" style="color:#3b82f6;"></i> Priority email support</li>
+        </ul>
+        <button class="btn-luxury" style="margin-top: 24px; width: 100%;" onclick="addCartMajestic('Essential Blueprint','£28')">SELECT — £28 →</button>
+      </div>
+      <div class="ppt-slide-card">
+        <div class="cheap-badge">🏆 MOST POPULAR</div>
+        <div class="price-from">£149</div>
+        <h3 style="font-size: 1.8rem;">Pro Bespoke</h3>
+        <p>Fully custom 5-page website, CMS, SEO audit, and dedicated support.</p>
+        <ul style="margin-top: 20px;">
+          <li><i class="fas fa-gem" style="color:#3b82f6;"></i> Unique design</li>
+          <li><i class="fas fa-gem" style="color:#3b82f6;"></i> 2 revision rounds</li>
+          <li><i class="fas fa-gem" style="color:#3b82f6;"></i> 1 year platinum care</li>
+        </ul>
+        <button class="btn-luxury" style="margin-top: 24px; width:100%;" onclick="document.getElementById('quoteMajestic').scrollIntoView({behavior:'smooth'})">REQUEST QUOTE →</button>
+      </div>
+      <div class="ppt-slide-card">
+        <div class="cheap-badge">👑 IMPERIUM</div>
+        <div class="price-from">Custom</div>
+        <h3>Infinite Empire</h3>
+        <p>Unlimited pages, 3D integrations, AI analytics, dedicated engineering team.</p>
+        <ul style="margin-top: 20px;">
+          <li><i class="fas fa-crown"></i> Global CDN + SLA</li>
+          <li><i class="fas fa-crown"></i> Lifetime advisory</li>
+          <li><i class="fas fa-crown"></i> 24/7 concierge</li>
+        </ul>
+        <button class="btn-luxury" style="margin-top: 24px; width:100%;" onclick="document.getElementById('quoteMajestic').scrollIntoView({behavior:'smooth'})">AUDIENCE REQUEST</button>
+      </div>
+    </div>
+    <p style="text-align: center; margin-top: 32px; font-size: 0.85rem; letter-spacing: 0.5px;">*All prices in GBP (£) — United Kingdom currency. No hidden fees.</p>
+  </div>
+</div>
+
+<!-- SLIDESHOW LUXURY (3D like) -->
+<div class="container" style="margin: 100px auto;">
+  <div class="section-marker"><span></span> MASTERPIECE GALLERY</div>
+  <h2 class="section-title" style="font-size: 2.6rem;">The <span class="blue-text">Couture</span> Collection</h2>
+  <div class="slideshow-crystal" style="position: relative; margin-top: 48px;">
+    <div class="slide-track" id="majesticTrack" style="display: flex;"></div>
+    <div style="display: flex; justify-content: center; gap: 14px; padding: 28px;" id="slideDotsMajestic"></div>
+    <div style="position: absolute; bottom: 28px; right: 32px; display: flex; gap: 12px;">
+      <div class="arrow-nav" id="prevMajestic" style="background:#0a0722; width:48px; height:48px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; border:1px solid #3b82f6;"><i class="fas fa-chevron-left"></i></div>
+      <div class="arrow-nav" id="nextMajestic" style="background:#0a0722; width:48px; height:48px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; border:1px solid #3b82f6;"><i class="fas fa-chevron-right"></i></div>
+    </div>
+  </div>
+</div>
+
+<!-- INFINITE TEMPLATE GRID (more templates) -->
+<section id="templates" class="container" style="margin: 100px auto;">
+  <div class="section-marker"><span></span> INFINITE COLLECTION</div>
+  <h2 class="section-title">All Templates <span class="blue-text">from £28</span></h2>
+  <div class="grid-infinite" id="infiniteTemplateGrid"></div>
+</section>
+
+<!-- PROCESS STEPS -->
+<div class="container" style="margin: 100px auto;">
+  <div class="process-royal">
+    <div class="step"><span style="font-size: 2.8rem; color:#3b82f6;">01</span><i class="fas fa-crown" style="font-size:1.8rem;"></i><h3>Vision</h3><p>Royal briefing</p></div>
+    <div class="step"><span style="font-size: 2.8rem; color:#3b82f6;">02</span><i class="fas fa-code"></i><h3>Artisan Code</h3><p>Handcrafted</p></div>
+    <div class="step"><span style="font-size: 2.8rem; color:#3b82f6;">03</span><i class="fas fa-champagne-glasses"></i><h3>Revelation</h3><p>Unlimited edits</p></div>
+    <div class="step"><span style="font-size: 2.8rem; color:#3b82f6;">04</span><i class="fas fa-rocket"></i><h3>Eternal Launch</h3><p>White‑glove</p></div>
+  </div>
+</div>
+
+<!-- SERVICES + QUOTE -->
+<section id="services" class="container" style="margin: 100px auto;">
+  <div class="gold-card" style="display: grid; grid-template-columns: 1fr 1fr; gap: 56px; padding: 56px;">
+    <div>
+      <div class="section-marker"><span></span> SUR MESURE</div>
+      <h2 class="section-title">Bespoke <span class="blue-text">Digital Estates</span></h2>
+      <p class="lead-text" style="font-size:1.05rem;">AI-driven platforms, 3D metaverse palaces, full‑stack ecosystems — we build the impossible.</p>
+      <div style="display: flex; gap: 48px; margin: 40px 0;"><div><h3 style="color:#3b82f6;">14<span style="font-size:1rem;"> days</span></h3><p>avg delivery</p></div><div><h3 style="color:#3b82f6;">∞</h3><p>platinum support</p></div></div>
+      <div class="service-badge-group" style="display: flex; flex-wrap: wrap; gap: 12px;"><span style="background:#1c1738; padding:6px 20px; border-radius:60px;"><i class="fas fa-shield-alt"></i> Quantum security</span><span style="background:#1c1738; padding:6px 20px; border-radius:60px;"><i class="fas fa-brain"></i> Predictive AI</span><span style="background:#1c1738; padding:6px 20px; border-radius:60px;"><i class="fas fa-globe"></i> Edge network</span></div>
+    </div>
+    <div class="form-card" id="quoteMajestic" style="background: rgba(0,0,0,0.5); border-radius: 1.5rem; padding: 36px; border: 1px solid rgba(59,130,246,0.4);">
+      <h3 style="margin-bottom: 20px;">Private Audience Request</h3>
+      <div class="input-group" style="margin-bottom: 18px;"><label>Noble Name</label><input type="text" id="majName" placeholder="Your excellency"></div>
+      <div class="input-group" style="margin-bottom: 18px;"><label>Email</label><input type="email" id="majEmail" placeholder="crown@domain.com"></div>
+      <div class="input-group" style="margin-bottom: 18px;"><label>Project Tier</label><select id="majType"><option>Select</option><option>Essential £28 Template</option><option>Pro Bespoke £149+</option><option>Imperium Enterprise</option></select></div>
+      <div class="input-group" style="margin-bottom: 18px;"><label>Manifesto</label><textarea id="majMsg" rows="3" placeholder="Your vision..."></textarea></div>
+      <button class="btn-solid-blue" id="majQuoteBtn" style="width:100%;">SEND ENVOY →</button>
+      <p id="majFeedback" style="margin-top: 14px; font-size:0.8rem; color:#60a5fa;"></p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS CAROUSEL (luxury) -->
+<div class="container" style="margin: 100px auto;">
+  <div class="section-marker" style="justify-content: center;"><span></span> ORACLE WORDS</div>
+  <h2 class="section-title" style="text-align: center;">Voices of <span class="blue-text">Distinction</span></h2>
+  <div class="testimonials-infinite" id="infiniteTestimonials" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px,1fr)); gap: 32px; margin-top: 56px;"></div>
+</div>
+
+<!-- PRICING TABLES -->
+<section id="pricing" class="container" style="margin: 100px auto;">
+  <div class="section-marker"><span></span> INVESTMENT PLAN</div>
+  <h2 class="section-title">Choose Your <span class="blue-text">Ascension</span></h2>
+  <div class="grid-infinite" id="pricingMajesticGrid" style="grid-template-columns: repeat(auto-fit, minmax(290px,1fr));"></div>
+</section>
+
+<!-- CTA PREVIEW LINK -->
+<div class="container" style="margin: 80px auto 120px;">
+  <div class="gold-card" style="padding: 60px 40px; text-align: center; background: radial-gradient(circle at 30% 10%, #1e1a3a, #0a0722);">
+    <h2>Share Your <span class="blue-text">Preview Link</span></h2>
+    <p style="margin: 20px auto;">Invite stakeholders to witness the future of your digital legacy.</p>
+    <div style="display: inline-flex; background: rgba(0,0,0,0.6); border-radius: 80px; padding: 6px 24px;">
+      <code id="globalLink" style="background: none; color:#60a5fa; font-family: monospace;">https://blueprintwebs.io/preview</code>
+      <button id="copyGlobalBtn" class="btn-luxury" style="margin-left: 20px; padding: 6px 28px;">COPY</button>
+    </div>
+  </div>
+</div>
+
+<footer style="border-top: 1px solid rgba(59,130,246,0.3); padding: 56px 0 40px;">
+  <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 48px;">
+    <div><div class="logo" style="font-size: 1.5rem;">BLUEPRINT⚡WEBS</div><p>The apex of digital artisanship — from £28 to infinity.</p></div>
+    <div><h5 style="color:#3b82f6;">Collections</h5><a href="#">Essential £28</a><br><a href="#">Pro Bespoke</a><br><a href="#">Imperium</a></div>
+    <div><h5 style="color:#3b82f6;">Salon</h5><a href="#">Instagram</a><br><a href="#">Private Council</a></div>
+  </div>
+  <div class="container" style="text-align: center; margin-top: 40px; color:#7a78a0;">© 2025 — BlueprintWebs. All prices in GBP (£).</div>
+</footer>
+<div id="toastInfinite" style="position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: #0d0a22; border-left: 6px solid #3b82f6; padding: 14px 32px; border-radius: 80px; z-index: 9999; opacity: 0; transition: 0.2s; font-weight: 500;"></div>
+
+<script>
+  // ---------- INFINITE LUXURY DATA ----------
+  const slidesData = [
+    { title:"ESSENTIAL BLUEPRINT", tag:"AFFORDABLE ENTRY", icon:"⭐", price:"£28", features:["1 Page","Mobile First","6mo Updates"], desc:"Perfect start — unbeatable value.", color:"#3b82f6"},
+    { title:"SOVEREIGN PRO", tag:"BEST SELLER", icon:"👑", price:"£89", features:["5 Pages","CMS","SEO Ready"], desc:"Premium template for growing brands.", color:"#60a5fa"},
+    { title:"IMPERIUM 3D", tag:"ELITE MASTERWORK", icon:"🌌", price:"£149", features:["WebGL","AI Analytics","Full Custom"], desc:"Immersive digital throne.", color:"#3b82f6"},
+    { title:"ROYAL COMMERCE", tag:"LUXURY RETAIL", icon:"💎", price:"£129", features:["Headless","NFT Gallery","Personal Shopper"], desc:"Elite e‑commerce experience.", color:"#60a5fa"}
+  ];
+  const allTemplatesInfinite = [
+    { name:"Essential Blueprint", icon:"⭐", price:"£28", tag:"Starter", desc:"One‑page luxury template", color:"#3b82f6"},
+    { name:"Sovereign Pro", icon:"👑", price:"£89", tag:"Business", desc:"Multi‑page CMS", color:"#60a5fa"},
+    { name:"Imperium 3D", icon:"🌌", price:"£149", tag:"Elite", desc:"WebGL + 3D interactions", color:"#3b82f6"},
+    { name:"Aura Creative", icon:"🎨", price:"£38", tag:"Portfolio", desc:"Cinematic gallery", color:"#3b82f6"},
+    { name:"Royal Commerce", icon:"💎", price:"£129", tag:"E‑commerce", desc:"NFT + headless cart", color:"#60a5fa"},
+    { name:"Agency Blue", icon:"🏛️", price:"£55", tag:"Agency", desc:"CRM ready", color:"#3b82f6"},
+    { name:"Medici Health", icon:"🏥", price:"£45", tag:"HealthTech", desc:"Telemedicine ready", color:"#60a5fa"},
+    { name:"EduVerse", icon:"📚", price:"£32", tag:"Education", desc:"LMS integration", color:"#3b82f6"}
+  ];
+  const testimonialsInfinite = [
+    { quote:"The £28 template gave us a runway to success. We later upgraded to bespoke — world‑class artisans.", name:"Isabella R.", initials:"IR", role:"Founder", color:"#3b82f6" },
+    { quote:"Infinite luxury at an entry price. BlueprintWebs redefined our brand.", name:"Alexander V.", initials:"AV", role:"CEO, Vanguard", color:"#60a5fa" },
+    { quote:"From £28 to full enterprise — they are the ultimate digital atelier.", name:"Victoria K.", initials:"VK", role:"Creative Director", color:"#3b82f6" },
+    { quote:"Unmatched quality and support. The 3D template amazed our investors.", name:"James L.", initials:"JL", role:"Investor", color:"#60a5fa" }
+  ];
+  const pricingPlansInf = [
+    { name:"ESSENTIAL", price:"£28", desc:"Template entry", features:["1 template","6mo updates","Community"], featured:false },
+    { name:"PRO BESPOKE", price:"£149", desc:"Custom 5 pages", features:["Unique design","CMS","SEO audit","Priority"], featured:true },
+    { name:"IMPERIUM", price:"Custom", desc:"Infinite scale", features:["Dedicated team","Global CDN","AI","SLA"], featured:false }
+  ];
+
+  // Build slideshow
+  function buildMajesticSlides() {
+    const track = document.getElementById('majesticTrack');
+    track.innerHTML = '';
+    slidesData.forEach((s, idx) => {
+      const div = document.createElement('div');
+      div.style.minWidth = '100%';
+      div.style.display = 'flex';
+      div.style.flexWrap = 'wrap';
+      div.innerHTML = `<div style="flex:1.2; background: radial-gradient(circle at 30% 40%, ${s.color}25, #02010a); display:flex; align-items:center; justify-content:center; font-size:5rem;">${s.icon}</div><div style="flex:1; padding:52px;"><div style="color:${s.color};">${s.tag}</div><h3 style="font-size:2rem;">${s.title}</h3><p>${s.desc}</p><div class="price-majestic" style="font-size:2.2rem; margin:16px 0;">${s.price}</div><ul style="display:flex; gap:10px; flex-wrap:wrap;">${s.features.map(f=>`<li style="background:#1e1936; padding:6px 16px; border-radius:40px;">${f}</li>`).join('')}</ul><button class="btn-solid-blue" style="margin-top:20px;" onclick="addCartMajestic('${s.title}','${s.price}')">ACQUIRE →</button></div>`;
+      track.appendChild(div);
+    });
+    updateSlideDots(0);
+  }
+  let currentSlideIdx = 0;
+  function updateSlideDots(idx) {
+    currentSlideIdx = idx;
+    const container = document.getElementById('slideDotsMajestic');
+    container.innerHTML = '';
+    for (let i = 0; i < slidesData.length; i++) {
+      const dot = document.createElement('div');
+      dot.style.width = '10px'; dot.style.height = '10px'; dot.style.borderRadius = '50%';
+      dot.style.background = i === idx ? '#3b82f6' : '#4a4570';
+      dot.style.margin = '0 6px'; dot.style.cursor = 'pointer';
+      dot.addEventListener('click', () => { document.getElementById('majesticTrack').style.transform = `translateX(-${i*100}%)`; updateSlideDots(i); });
+      container.appendChild(dot);
+    }
+    document.getElementById('majesticTrack').style.transform = `translateX(-${idx*100}%)`;
+  }
+  document.getElementById('prevMajestic').onclick = () => { updateSlideDots((currentSlideIdx-1+slidesData.length)%slidesData.length); };
+  document.getElementById('nextMajestic').onclick = () => { updateSlideDots((currentSlideIdx+1)%slidesData.length); };
+  buildMajesticSlides();
+
+  function buildInfiniteTemplates() {
+    const grid = document.getElementById('infiniteTemplateGrid');
+    grid.innerHTML = allTemplatesInfinite.map(t => `<div class="gold-card" style="padding:0; overflow:hidden;"><div class="template-thumb" style="background: radial-gradient(circle at 20% 30%, ${t.color}30, #07021a);">${t.icon}</div><div style="padding:24px;"><div style="color:${t.color};">${t.tag}</div><h3>${t.name}</h3><p>${t.desc}</p><div style="display:flex; justify-content:space-between;"><span class="price-majestic" style="font-size:1.6rem;">${t.price}</span><button class="btn-luxury" onclick="addCartMajestic('${t.name}','${t.price}')">SELECT</button></div></div></div>`).join('');
+  }
+  function buildInfiniteTestimonials() {
+    const grid = document.getElementById('infiniteTestimonials');
+    grid.innerHTML = testimonialsInfinite.map(t => `<div class="gold-card" style="padding:28px;"><div style="color:#3b82f6;">★★★★★</div><p style="margin:16px 0;">“${t.quote}”</p><div style="display:flex; gap:16px;"><div style="background:${t.color}; width:48px; height:48px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold;">${t.initials}</div><div><strong>${t.name}</strong><br>${t.role}</div></div></div>`).join('');
+  }
+  function buildInfinitePricing() {
+    const grid = document.getElementById('pricingMajesticGrid');
+    grid.innerHTML = pricingPlansInf.map(p => `<div class="gold-card ${p.featured ? 'featured' : ''}" style="padding:34px; text-align:center;"><h3>${p.name}</h3><div class="price-majestic" style="font-size:2.6rem;">${p.price}</div><p>${p.desc}</p><ul style="margin:24px 0; list-style:none;">${p.features.map(f=>`<li><i class="fas fa-check-circle" style="color:#3b82f6;"></i> ${f}</li>`).join('')}</ul><button class="btn-luxury" onclick="document.getElementById('quoteMajestic').scrollIntoView({behavior:'smooth'})">INQUIRE →</button></div>`).join('');
+  }
+  buildInfiniteTemplates(); buildInfiniteTestimonials(); buildInfinitePricing();
+
+  // Counters
+  function startMajesticCounters() {
+    if (window.counterStarted) return; window.counterStarted = true;
+    let c1=0,c2=0,c3=0;
+    const t1 = setInterval(() => { if(c1<2750) c1+=38; else c1=2750; document.getElementById('statA').innerText = c1+'+'; if(c1>=2750) clearInterval(t1); },20);
+    const t2 = setInterval(() => { if(c2<99) c2+=2; else c2=99; document.getElementById('statB').innerText = c2+'%'; if(c2>=99) clearInterval(t2); },20);
+    const t3 = setInterval(() => { if(c3<6800) c3+=85; else c3=6800; document.getElementById('statC').innerText = c3+'+'; if(c3>=6800) clearInterval(t3); },15);
+  }
+  new IntersectionObserver((e) => { if(e[0].isIntersecting) startMajesticCounters(); }, {threshold:0.4}).observe(document.querySelector('.hero'));
+  window.addCartMajestic = (name, price) => { showToastInf(`✨ ${name} added to royal wishlist — ${price} GBP`); };
+  function showToastInf(msg) { const t = document.getElementById('toastInfinite'); t.innerText = msg; t.style.opacity = '1'; setTimeout(()=> t.style.opacity='0', 2800); }
+  document.getElementById('copyGlobalBtn').addEventListener('click', () => { navigator.clipboard.writeText(document.getElementById('globalLink').innerText); showToastInf('🔗 Royal preview link copied'); });
+  document.getElementById('majQuoteBtn').addEventListener('click', () => { const nm = document.getElementById('majName').value.trim(); if(!nm) { document.getElementById('majFeedback').innerHTML = 'Please enter your noble name'; return; } document.getElementById('majFeedback').innerHTML = '✓ Your request has been received. Our chamberlain will respond within 6 hours.'; document.getElementById('majName').value = ''; document.getElementById('majEmail').value = ''; document.getElementById('majMsg').value = ''; showToastInf('Concierge request delivered.'); });
+  
+  // Three.js Blue Artifact
+  const scene = new THREE.Scene(); const camera = new THREE.PerspectiveCamera(45, window.innerWidth/window.innerHeight, 0.1, 1000); const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('canvas-3d'), alpha: true }); renderer.setSize(window.innerWidth, window.innerHeight); camera.position.z = 32;
+  const geometry = new THREE.IcosahedronGeometry(2.2, 0); const material = new THREE.MeshStandardMaterial({ color: 0x3b82f6, emissive: 0x0a2244, metalness: 0.95, roughness: 0.2 }); const core = new THREE.Mesh(geometry, material); scene.add(core);
+  const wireframeGeo = new THREE.IcosahedronGeometry(2.5, 0); const wireMat = new THREE.MeshBasicMaterial({ color: 0x60a5fa, wireframe: true, transparent: true, opacity: 0.2 }); const wireframe = new THREE.Mesh(wireframeGeo, wireMat); scene.add(wireframe);
+  const light1 = new THREE.PointLight(0x3b82f6, 1.2); light1.position.set(6,6,6); scene.add(light1); const light2 = new THREE.PointLight(0x60a5fa, 0.6); light2.position.set(-5,4,8); scene.add(light2); const ambient = new THREE.AmbientLight(0x110c2a); scene.add(ambient);
+  function animate3D() { core.rotation.y += 0.004; core.rotation.x += 0.002; wireframe.rotation.y += 0.003; wireframe.rotation.x += 0.001; renderer.render(scene, camera); requestAnimationFrame(animate3D); }
+  animate3D(); window.addEventListener('resize', () => { camera.aspect = window.innerWidth/window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
+  
+  // Cursor + GSAP reveals
+  const cursor = document.querySelector('.cursor-royal'); const cursorDot = document.querySelector('.cursor-dot');
+  document.addEventListener('mousemove', (e) => { gsap.to(cursor, { x: e.clientX-24, y: e.clientY-24, duration:0.12 }); gsap.to(cursorDot, { x: e.clientX-4, y: e.clientY-4, duration:0.05 }); });
+  gsap.registerPlugin(ScrollTrigger); document.querySelectorAll('.reveal-infinite').forEach(el => el.classList.add('reveal-infinite')); gsap.utils.toArray('.reveal-infinite').forEach(el => { ScrollTrigger.create({ trigger: el, start: 'top 85%', onEnter: () => el.classList.add('visible') }); });
+  window.addEventListener('scroll', () => { document.getElementById('blueNav').classList.toggle('scrolled', window.scrollY > 50); });
+</script>
+</body>
+</html>
